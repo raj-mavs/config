@@ -347,6 +347,24 @@ Lsp.markdown = {
   }
 }
 
+local function make_on_attach(client, bufnr)
+  vim.keymap.set('n', '<leader>mc', lspaction.makefileColors,
+    { noremap = true, silent = true, desc = "Insert Makefile colors" })
+
+  on_attach(client, bufnr)
+end
+
+Lsp.make = {
+  make = {
+    cmd = { 'make-ls' },
+    filetypes = { 'make' },
+    on_attach = make_on_attach,
+    root_markers = {
+      "Makefile", "makefile", "GNUmakefile",
+    },
+  }
+}
+
 local function LspConfig(table)
   for k, v in pairs(table) do
     vim.lsp.config(k, v)

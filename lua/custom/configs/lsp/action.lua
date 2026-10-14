@@ -28,6 +28,22 @@ local function markdownStrikethrough()
   vim.api.nvim_set_current_line(utils.defaultString(indent) .. "~~" .. utils.defaultString(line) .. "~~" .. "  ")
 end
 
+local function makefileColors()
+  local str = [[
+# Colors
+RESET = \e[0m
+RED = \e[31m
+GREEN = \e[32m
+YELLOW = \e[33m
+CYAN = \e[36m
+MAGNETA = \e[35m
+
+COLOR_LINE = $(1)$(2)$(RESET)
+]]
+
+  vim.api.nvim_paste(str, false, -1)
+end
+
 return {
   goError               = "<ESC>oif err != nil {<CR>}<ESC>O",
 
@@ -49,5 +65,7 @@ return {
 
   expressComment        = expressComment({ "@desc", "@route", "@method", "@access" }),
 
-  markdownStrikethrough = markdownStrikethrough
+  markdownStrikethrough = markdownStrikethrough,
+
+  makefileColors        = makefileColors
 }
