@@ -133,7 +133,7 @@ Lsp.ts = {
     cmd = { 'tailwindcss-language-server', "--stdio" },
     filetypes = ReactFileTypes,
     root_dir = function(bufnr, on_dir)
-      local root_markers = { 'tailwind.config.js' }
+      local root_markers = { 'tailwind.config.js', 'tailwind.config.ts' }
       local project_root = vim.fs.root(bufnr, root_markers)
 
       if (project_root) then

@@ -35,6 +35,7 @@ export NVIM_HOME="$HOME/.config/nvim"
 export MAVS_HOME="$WINDOWS/Desktop/Project/Mavs/mavs-product"
 export MAVS="$MAVS_HOME/scripts/dev/logs"
 export LOCAL_BIN="$HOME/.local"
+export WORK="$HOME/Work/mavs-product"
 
 export PATH="$GO_INSTALL/bin:$PATH"
 export PATH="$GOPATH/bin:$PATH"
@@ -52,3 +53,13 @@ export PATH="$LOCAL_BIN/bin:$PATH"
 mkcdir() {
   mkdir -p "$1" && cd "$1"
 }
+
+DEV_SCRIPT="$WORK/scripts/dev/dev.py"
+
+alias infra-start="python $DEV_SCRIPT infra start"
+alias infra-pause="python $DEV_SCRIPT infra pause"
+alias infra-stop="python $DEV_SCRIPT infra stop"
+
+alias service-start="python $DEV_SCRIPT service start --service "
+alias service-restart="python $DEV_SCRIPT service restart --service "
+alias service-stop="python $DEV_SCRIPT service stop"
