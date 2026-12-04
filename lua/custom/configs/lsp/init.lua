@@ -142,31 +142,31 @@ Lsp.ts = {
     end,
   },
 
-  deno_ls = {
-    cmd = { 'deno', 'lsp' },
-    cmd_env = { NO_COLOR = true },
-    filetypes = {
-      'javascript',
-      'javascriptreact',
-      'typescript',
-      'typescriptreact',
-    },
-
-    root_dir = function(bufnr, on_dir)
-      local root_markers = { 'deno.lock', 'deno.json', 'deno.jsonc' }
-      root_markers = { root_markers, { '.git' } }
-      local deno_root = vim.fs.root(bufnr, { 'deno.json', 'deno.jsonc' })
-      local deno_lock_root = vim.fs.root(bufnr, { 'deno.lock' })
-      local project_root = vim.fs.root(bufnr, root_markers)
-
-      if
-          (deno_lock_root and (not project_root or #deno_lock_root > #project_root))
-          or (deno_root and (not project_root or #deno_root >= #project_root))
-      then
-        on_dir(project_root or deno_lock_root or deno_root)
-      end
-    end,
-  },
+  -- deno_ls = {
+  --   cmd = { 'deno', 'lsp' },
+  --   cmd_env = { NO_COLOR = true },
+  --   filetypes = {
+  --     'javascript',
+  --     'javascriptreact',
+  --     'typescript',
+  --     'typescriptreact',
+  --   },
+  --
+  --   root_dir = function(bufnr, on_dir)
+  --     local root_markers = { 'deno.lock', 'deno.json', 'deno.jsonc' }
+  --     root_markers = { root_markers, { '.git' } }
+  --     local deno_root = vim.fs.root(bufnr, { 'deno.json', 'deno.jsonc' })
+  --     local deno_lock_root = vim.fs.root(bufnr, { 'deno.lock' })
+  --     local project_root = vim.fs.root(bufnr, root_markers)
+  --
+  --     if
+  --         (deno_lock_root and (not project_root or #deno_lock_root > #project_root))
+  --         or (deno_root and (not project_root or #deno_root >= #project_root))
+  --     then
+  --       on_dir(project_root or deno_lock_root or deno_root)
+  --     end
+  --   end,
+  -- },
 
   ts_ls = {
     cmd = { "typescript-language-server", "--stdio" },
@@ -205,18 +205,18 @@ Lsp.go = {
   -- }
 }
 
-Lsp.c = {
-  clangd = {
-    cmd = {
-      "clangd",
-      "--clang-tidy",
-      "--background-index",
-      "--enable-config"
-    },
-    on_attach = on_attach,
-    filetypes = { "c", "cpp" }
-  },
-}
+-- Lsp.c = {
+--   clangd = {
+--     cmd = {
+--       "clangd",
+--       "--clang-tidy",
+--       "--background-index",
+--       "--enable-config"
+--     },
+--     on_attach = on_attach,
+--     filetypes = { "c", "cpp" }
+--   },
+-- }
 
 Lsp.sql = {
   postgres_lsp = {
@@ -264,19 +264,19 @@ Lsp.python = {
     on_attach = python_on_attach
   },
 
-  djlsp = {
-    cmd = { 'djlsp' },
-    filetypes = { 'html', 'htmldjango' },
-    root_markers = {
-      'pyrightconfig.json',
-      'pyproject.toml',
-      'setup.py',
-      'setup.cfg',
-      'requirements.txt',
-      'Pipfile',
-    },
-    on_attach = on_attach
-  }
+  -- djlsp = {
+  --   cmd = { 'djlsp' },
+  --   filetypes = { 'html', 'htmldjango' },
+  --   root_markers = {
+  --     'pyrightconfig.json',
+  --     'pyproject.toml',
+  --     'setup.py',
+  --     'setup.cfg',
+  --     'requirements.txt',
+  --     'Pipfile',
+  --   },
+  --   on_attach = on_attach
+  -- }
 }
 
 -- local rust = {
