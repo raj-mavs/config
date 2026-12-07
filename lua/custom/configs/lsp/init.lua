@@ -387,6 +387,13 @@ return {
     --   end,
     -- })
 
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = "*",
+      callback = function(args)
+        pcall(vim.treesitter.start, args.buf)
+      end,
+    })
+
     vim.diagnostic.config({ virtual_text = true, float = true, virtual_lines = true })
 
     require("core.utils").load_mappings "lspconfig"
