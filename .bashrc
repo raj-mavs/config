@@ -50,10 +50,6 @@ export PATH="$AWS_RIE:$PATH"
 export PATH="$NVIM_HOME/scripts:$PATH"
 export PATH="$LOCAL_BIN/bin:$PATH"
 
-mkcdir() {
-  mkdir -p "$1" && cd "$1"
-}
-
 DEV_SCRIPT="$WORK/scripts/dev/dev.py"
 
 alias infra-start="python $DEV_SCRIPT infra start"
@@ -63,3 +59,7 @@ alias infra-stop="python $DEV_SCRIPT infra stop"
 alias service-start="python $DEV_SCRIPT service start --service "
 alias service-restart="python $DEV_SCRIPT service restart --service "
 alias service-stop="python $DEV_SCRIPT service stop"
+
+mkcdir() {
+  mkdir -p "$1" && cd "$1"
+}

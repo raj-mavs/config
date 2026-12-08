@@ -1,5 +1,6 @@
 local utils = require("custom.utils")
 
+---@param attrs string[]
 local function expressComment(attrs)
   local cmd = "<ESC>O/**<CR>"
   for _, attr in ipairs(attrs) do
