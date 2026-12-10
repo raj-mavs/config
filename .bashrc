@@ -36,6 +36,7 @@ export MAVS_HOME="$WINDOWS/Desktop/Project/Mavs/mavs-product"
 export MAVS="$MAVS_HOME/scripts/dev/logs"
 export LOCAL_BIN="$HOME/.local"
 export WORK="$HOME/Work/mavs-product"
+export REMIND_DIR="$HOME/.config/remind"
 
 export PATH="$GO_INSTALL/bin:$PATH"
 export PATH="$GOPATH/bin:$PATH"
@@ -63,3 +64,9 @@ alias service-stop="python $DEV_SCRIPT service stop"
 mkcdir() {
   mkdir -p "$1" && cd "$1"
 }
+
+remind_me() {
+  remind -n "$REMIND_DIR"
+}
+
+remind_me
