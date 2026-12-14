@@ -11,12 +11,16 @@ CYAN = \e[36m
 MAGNETA = \e[35m
 
 COLOR_LINE = $(1)$(2)$(RESET)
+COMMA := ,
 
 # Input directory
 BASHRC = $(HOME)/.bashrc
+BASH_ALIASES = $(HOME)/.bash_aliases
+BASH_FUNCTIONS = $(HOME)/.bash_functions
 REM = $(HOME)/.config/remind
 
 # Output directory
+BASH_DIR = bash
 BACKUP_DIR = system-packages
 REM_DIR = remind
 
@@ -25,7 +29,7 @@ REM_DIR = remind
 help:
 	@echo -e "$(call COLOR_LINE,$(YELLOW),Makefile Help)"
 	@echo -e "$(call COLOR_LINE,$(CYAN),    init                   Initialize the folder(s) required)"
-	@echo -e "$(call COLOR_LINE,$(CYAN),    bashrc                 Load the .bashrc from the $(call COLOR_LINE,$(MAGNETA),$(HOME)))"
+	@echo -e "$(call COLOR_LINE,$(CYAN),    bashrc                 Load the .bashrc$(COMMA) .bash_aliases and .bash_functions from the $(call COLOR_LINE,$(MAGNETA),$(HOME)))"
 	@echo -e "$(call COLOR_LINE,$(CYAN),    rem                    Load the .rem scrips from the $(call COLOR_LINE,$(MAGNETA),$(REM)))"
 	@echo -e "$(call COLOR_LINE,$(CYAN),    package-update         Update the system packages)"
 	@echo -e "$(call COLOR_LINE,$(CYAN),    all                    Does all the above)"
@@ -35,10 +39,15 @@ all: init bashrc rem package-update
 init:
 	@mkdir -p $(BACKUP_DIR)
 	@mkdir -p $(REM_DIR)
+	@mkdir -p $(BASH_DIR)
 
 bashrc:
-	@cp $(HOME)/.bashrc .bashrc
-	@echo -e "$(call COLOR_LINE,$(GREEN),.bashrc load from $(call COLOR_LINE,$(YELLOW),$(BASHRC)))"
+	@cp $(BASHRC) $(BASH_DIR)
+	@echo -e "$(call COLOR_LINE,$(GREEN),.bashrc loaded from $(call COLOR_LINE,$(YELLOW),$(BASHRC)))"
+	@cp $(BASH_ALIASES) $(BASH_DIR)
+	@echo -e "$(call COLOR_LINE,$(GREEN),.bash_aliases loaded from $(call COLOR_LINE,$(YELLOW),$(BASH_ALIASES)))"
+	@cp $(BASH_FUNCTIONS) $(BASH_DIR)
+	@echo -e "$(call COLOR_LINE,$(GREEN),.bash_functions loaded from $(call COLOR_LINE,$(YELLOW),$(BASH_FUNCTIONS)))"
 
 rem:
 	@cp $(REM)/*.rem $(REM_DIR)

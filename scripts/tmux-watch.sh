@@ -4,10 +4,12 @@ set -euo pipefail
 
 SESSION="logs"
 
-# Create session if it doesn't exist
-if ! tmux has-session -t "$SESSION" 2>/dev/null; then
-  tmux new-session -d -s "$SESSION"
+# Remove existing session
+if tmux has-session -t "$SESSION" 2>/dev/null; then
+  tmux kill-session -t "$SESSION"
 fi
+
+tmux new-session -d -s "$SESSION"
 
 DIR=$(realpath "${1:-.}")
 EXT="${2:-log}"
