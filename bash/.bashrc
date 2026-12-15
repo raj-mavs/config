@@ -7,16 +7,6 @@
 
 PS1='[\u@\h \W]\$ '
 
-source /usr/share/nvm/init-nvm.sh
-
-source_files=("/usr/share/nvm/init-nvm.sh" "$HOME/.secret-token" "$HOME/.aws-token" "$HOME/.bash_aliases" "$HOME/.bash_functions")
-
-for file in "${source_files[@]}"; do
-  if [ -f "$file" ]; then
-    source "$file"
-  fi
-done
-
 export GO_INSTALL="/usr/bin/go"
 export GOPATH="$HOME/.go"
 export BUN_INSTALL="$HOME/.bun"
@@ -33,6 +23,7 @@ export MAVS="$MAVS_HOME/scripts/dev/logs"
 export LOCAL_BIN="$HOME/.local"
 export WORK="$HOME/Work/mavs-product"
 export REMIND_DIR="$HOME/.config/remind"
+export DEV_SCRIPT="$WORK/scripts/dev/dev.py"
 
 export PATH="$GO_INSTALL/bin:$PATH"
 export PATH="$GOPATH/bin:$PATH"
@@ -44,8 +35,14 @@ export PATH="$AUTOMATION/dist:$PATH"
 export PATH="$SNAPSHOT/bin:$PATH"
 export PATH="$ASDF:$PATH"
 export PATH="$AWS_RIE:$PATH"
-export PATH="$NVIM_HOME/scripts:$PATH"
 export PATH="$LOCAL_BIN/bin:$PATH"
-DEV_SCRIPT="$WORK/scripts/dev/dev.py"
+
+source_files=("/usr/share/nvm/init-nvm.sh" "$HOME/.secret-token" "$HOME/.aws-token" "$HOME/.bash_aliases" "$HOME/.bash_functions")
+
+for file in "${source_files[@]}"; do
+  if [ -f "$file" ]; then
+    source "$file"
+  fi
+done
 
 remind_me
