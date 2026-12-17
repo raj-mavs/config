@@ -11,12 +11,12 @@ tmux-watch() {
 
   if [[ -z "$1" ]]; then
     echo "Expected a directory as first arguement" >&2
-    exit 0
+    return
   fi
 
   if [[ -z "$2" ]]; then
     echo "Expected a extension as second arguement" >&2
-    exit 0
+    return
   fi
 
   # Remove existing session

@@ -1,6 +1,6 @@
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
-alias git_graph='git log --all --graph --decorate'
+alias git-graph='git log --all --graph --decorate'
 
 alias infra-start="python $DEV_SCRIPT infra start"
 alias infra-pause="python $DEV_SCRIPT infra pause"
