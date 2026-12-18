@@ -1,4 +1,4 @@
-.PHONY: all help
+.PHONY: all help bashrc
 
 SHELL := /bin/sh
 
@@ -13,10 +13,23 @@ MAGNETA = \e[35m
 COLOR_LINE = $(1)$(2)$(RESET)
 COMMA := ,
 
+define copy_echo
+	@cp $(1) $(2)
+	@echo -e "$(call COLOR_LINE,$(YELLOW),$(notdir $(1))$(GREEN) loaded from $(call COLOR_LINE,$(MAGNETA),$(1)))"
+
+endef
+
+define make_cmd_help
+	@echo -ne "$(call COLOR_LINE,$(YELLOW),$(1))"
+	@echo -e "$(call COLOR_LINE,$(CYAN),$(2))"
+endef
+
 # Input directory
 BASHRC = $(HOME)/.bashrc
 BASH_ALIASES = $(HOME)/.bash_aliases
 BASH_FUNCTIONS = $(HOME)/.bash_functions
+BASH_SCRIPTS := $(BASHRC) $(BASH_ALIASES) $(BASH_FUNCTIONS)
+
 REM = $(HOME)/.config/remind
 
 # Output directory
@@ -27,12 +40,12 @@ REM_DIR = remind
 .DEFAULT-GOAL: help
 
 help:
-	@echo -e "$(call COLOR_LINE,$(YELLOW),Makefile Help)"
-	@echo -e "$(call COLOR_LINE,$(CYAN),    init                   Initialize the folder(s) required)"
-	@echo -e "$(call COLOR_LINE,$(CYAN),    bashrc                 Load the .bashrc$(COMMA) .bash_aliases and .bash_functions from the $(call COLOR_LINE,$(MAGNETA),$(HOME)))"
-	@echo -e "$(call COLOR_LINE,$(CYAN),    rem                    Load the .rem scrips from the $(call COLOR_LINE,$(MAGNETA),$(REM)))"
-	@echo -e "$(call COLOR_LINE,$(CYAN),    package-update         Update the system packages)"
-	@echo -e "$(call COLOR_LINE,$(CYAN),    all                    Does all the above)"
+	@echo -e "$(call COLOR_LINE,$(GREEN),Makefile Help)"
+	@$(call make_cmd_help,    init                   ,Initialize the folder(s) required)
+	@$(call make_cmd_help,    bashrc                 ,Load the .bashrc$(COMMA) .bash_aliases$(COMMA) .bash_functions from the $(call COLOR_LINE,$(MAGNETA),$(HOME)))
+	@$(call make_cmd_help,    rem                    ,Load the .rem scripts from the $(call COLOR_LINE,$(MAGNETA),$(REM)))
+	@$(call make_cmd_help,    package-update         ,Update the system packages)
+	@$(call make_cmd_help,    all                    ,Does all the above)
 
 all: init bashrc rem package-update
 
@@ -42,18 +55,13 @@ init:
 	@mkdir -p $(BASH_DIR)
 
 bashrc:
-	@cp $(BASHRC) $(BASH_DIR)
-	@echo -e "$(call COLOR_LINE,$(GREEN),.bashrc loaded from $(call COLOR_LINE,$(YELLOW),$(BASHRC)))"
-	@cp $(BASH_ALIASES) $(BASH_DIR)
-	@echo -e "$(call COLOR_LINE,$(GREEN),.bash_aliases loaded from $(call COLOR_LINE,$(YELLOW),$(BASH_ALIASES)))"
-	@cp $(BASH_FUNCTIONS) $(BASH_DIR)
-	@echo -e "$(call COLOR_LINE,$(GREEN),.bash_functions loaded from $(call COLOR_LINE,$(YELLOW),$(BASH_FUNCTIONS)))"
+	@$(foreach script,$(BASH_SCRIPTS),$(call copy_echo,$(script),$(BASH_DIR)))
 
 rem:
 	@cp $(REM)/*.rem $(REM_DIR)
-	@echo -e "$(call COLOR_LINE,$(GREEN),all .rem scripted loaded from $(call COLOR_LINE,$(YELLOW),$(REM)))"
+	@echo -e "$(call COLOR_LINE,$(GREEN),$(call COLOR_LINE,$(YELLOW),all rem scripts)$(GREEN) loaded from $(call COLOR_LINE,$(MAGNETA),$(REM)))"
 
 package-update:
 	@pacman -Qen > $(BACKUP_DIR)/requirements.txt
 	@pacman -Qem > $(BACKUP_DIR)/aur_requirements.txt || true
-	@echo -e "$(call COLOR_LINE,$(GREEN),Package lists successfully updated in $(call COLOR_LINE,$(YELLOW),$(BACKUP_DIR)))"
+	@echo -e "$(call COLOR_LINE,$(GREEN),$(call COLOR_LINE,$(YELLOW),Package lists)$(GREEN) successfully updated in $(call COLOR_LINE,$(MAGNETA),$(BACKUP_DIR)))"
