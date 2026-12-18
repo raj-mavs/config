@@ -3,7 +3,7 @@ mkcdir() {
 }
 
 remind_me() {
-  remind -n "$REMIND_DIR"
+  remind -hq "$REMIND_DIR"
 }
 
 tmux-watch() {

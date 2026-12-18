@@ -38,6 +38,7 @@ return {
       end,
     })
 
+    lsps.bash.utils.add_file_type()
     lsps.docker.utils.add_file_type()
 
     vim.diagnostic.config({ virtual_text = true, float = true, virtual_lines = true })

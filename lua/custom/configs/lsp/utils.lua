@@ -1,4 +1,4 @@
----@param lsp_table table<string, vim.lsp.config>
+---@param lsp_table table<string, vim.lsp.Config>
 local function lsp_configure(lsp_table)
   for k, v in pairs(lsp_table) do
     vim.lsp.config(k, v)
@@ -19,4 +19,3 @@ return {
   lsp_configure = lsp_configure,
   apply_mappings = apply_mappings
 }
-
