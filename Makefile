@@ -45,7 +45,7 @@ help:
 	@$(call make_cmd_help,    bashrc                 ,Load the .bashrc$(COMMA) .bash_aliases$(COMMA) .bash_functions from the $(call COLOR_LINE,$(MAGNETA),$(HOME)))
 	@$(call make_cmd_help,    rem                    ,Load the .rem scripts from the $(call COLOR_LINE,$(MAGNETA),$(REM)))
 	@$(call make_cmd_help,    package-update         ,Update the system packages)
-	@$(call make_cmd_help,    git                    ,Perform git commands)
+	@$(call make_cmd_help,    git                    ,Perform git add and commit commands)
 	@$(call make_cmd_help,    all                    ,Does all the above)
 
 all: init bashrc rem package-update
@@ -67,13 +67,6 @@ package-update:
 	@pacman -Qem > $(BACKUP_DIR)/aur_requirements.txt || true
 	@echo -e "$(call COLOR_LINE,$(GREEN),$(call COLOR_LINE,$(YELLOW),Package lists)$(GREEN) successfully updated in $(call COLOR_LINE,$(MAGNETA),$(BACKUP_DIR)))"
 
-git: git-add git-commit git-push
-
-git-add:
+git:
 	git add .
-
-git-commit:
 	git commit -m "$(shell date +%c)"
-
-git-push:
-	git push
