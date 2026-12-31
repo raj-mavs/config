@@ -35,12 +35,12 @@ texlive-fontsrecommended 2026.1-1
 texlive-latexextra 2026.1-1
 texlive-plaingeneric 2026.1-1
 texlive-xetex 2026.1-1
-tmux 3.8_a-1
+tmux 3.8_b-1
 tree-sitter-cli 0.26.9-1
 unzip 6.0-23
 uv 0.14.0-1
 valkey 9.2.2-1
-vim 9.2.1611-1
+vim 9.2.1629-1
 wget 1.25.0-6
 xclip 0.13-6
 xdg-utils 1.2.1-2
