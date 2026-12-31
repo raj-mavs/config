@@ -11,6 +11,7 @@
   "prettier": "3.10.3",
   "pyright": "1.1.414",
   "ruff": "0.17.8",
+  "rust-analyzer": "2026-12-28",
   "shfmt": "v3.15.0",
   "tailwindcss-language-server": "0.16.0",
   "typescript-language-server": "6.1.0"

@@ -15,6 +15,7 @@ lsps.markdown = require("custom.configs.lsp.languages.markdown.init")
 lsps.python = require("custom.configs.lsp.languages.python.init")
 lsps.sql = require("custom.configs.lsp.languages.sql.init")
 lsps.typescript = require("custom.configs.lsp.languages.typescript.init")
+lsps.rust = require("custom.configs.lsp.languages.rust.init")
 
 return {
   load_lsp = function()
